@@ -1,0 +1,35 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | Foodie Express{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>Delicious Food, Delivered Fast!</h1>
+
+    <p>Explore your favourite meals and order them online.</p>
+
+    <a href="{{ url_for('menu') }}" class="btn">
+        Explore Menu
+    </a>
+</section>
+
+<section class="features">
+    <div class="feature-card">
+        <h2>Fresh Food</h2>
+        <p>Enjoy freshly prepared meals.</p>
+    </div>
+
+    <div class="feature-card">
+        <h2>Easy Ordering</h2>
+        <p>Order your favourite food in a few clicks.</p>
+    </div>
+
+    <div class="feature-card">
+        <h2>Quick Checkout</h2>
+        <p>Simple and convenient ordering experience.</p>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,39 @@
+
+{% extends "base.html" %}
+
+{% block title %}Food Menu{% endblock %}
+
+{% block content %}
+
+<h1 class="section-title">Our Food Menu</h1>
+
+<div class="food-grid">
+
+    {% for item in items %}
+
+    <div class="food-card">
+        <h2>{{ item.name }}</h2>
+
+        <p>{{ item.description }}</p>
+
+        <h3>₹{{ "%.2f"|format(item.price) }}</h3>
+
+        {% if session.get('user_id') %}
+            <form action="{{ url_for('add_to_cart', food_id=item.id) }}"
+                  method="POST">
+                <button class="btn" type="submit">
+                    Add to Cart
+                </button>
+            </form>
+        {% else %}
+            <a href="{{ url_for('login') }}" class="btn">
+                Login to Order
+            </a>
+        {% endif %}
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+
+{% extends "base.html" %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+    <h2>Checkout</h2>
+
+    <h3>Total Amount: ₹{{ "%.2f"|format(total) }}</h3>
+
+    <form method="POST">
+
+        <label>Select Payment Method</label>
+
+        <select name="payment_method" required>
+            <option value="Cash on Delivery">
+                Cash on Delivery
+            </option>
+
+            <option value="Demo Online Payment">
+                Demo Online Payment
+            </option>
+        </select>
+
+        <button type="submit" class="btn">
+            Place Order
+        </button>
+
+    </form>
+
+    <p class="small-note">
+        Online payment is simulated for demonstration purposes.
+    </p>
+</div>
+
+{% endblock %}

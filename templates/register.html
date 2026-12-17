@@ -1,0 +1,32 @@
+
+{% extends "base.html" %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+    <h2>Create Account</h2>
+
+    <form method="POST">
+        <label>Username</label>
+        <input type="text" name="username" required>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Password (minimum 6 characters)</label>
+        <input type="password" name="password"
+               minlength="6" required>
+
+        <button type="submit" class="btn">
+            Register
+        </button>
+    </form>
+
+    <p>Already registered?
+        <a href="{{ url_for('login') }}">Login here</a>
+    </p>
+</div>
+
+{% endblock %}

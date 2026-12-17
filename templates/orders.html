@@ -1,0 +1,41 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Orders{% endblock %}
+
+{% block content %}
+
+<h1 class="section-title">My Orders</h1>
+
+{% if orders %}
+
+<table>
+    <tr>
+        <th>Order ID</th>
+        <th>Total</th>
+        <th>Payment Method</th>
+        <th>Status</th>
+    </tr>
+
+    {% for order in orders %}
+    <tr>
+        <td>#{{ order.id }}</td>
+        <td>₹{{ "%.2f"|format(order.total) }}</td>
+        <td>{{ order.payment_method }}</td>
+        <td>{{ order.status }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% else %}
+
+<p>You haven't placed any orders yet.</p>
+
+<a href="{{ url_for('menu') }}" class="btn">
+    Order Now
+</a>
+
+{% endif %}
+
+{% endblock %}
